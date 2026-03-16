@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Klaim E-THR Lebaran 1447H</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #00a859; 
+            --dark: #1e1e1e;
+            --gold: #d4af37;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .phone-frame {
+            width: 100%;
+            max-width: 360px;
+            background: white;
+            border-radius: 30px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+            overflow: hidden;
+            position: relative;
+            min-height: 550px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header-app {
+            background: var(--primary);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .app-body {
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+        .spin-container {
+            background: #f9f9f9;
+            border: 2px dashed #ddd;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        /* Tampilan Angka Spin */
+        #thr-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            display: block;
+            margin: 10px 0;
+        }
+
+        .btn-claim {
+            width: 100%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 18px;
+            border-radius: 15px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 168, 89, 0.3);
+            transition: 0.2s;
+        }
+
+        .btn-claim:disabled { background: #ccc; box-shadow: none; }
+
+        /* Prank Overlay */
+        #prank-overlay {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: white;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 30px;
+            z-index: 10;
+        }
+
+        .eid-title { font-size: 1.8rem; color: #e74c3c; margin-bottom: 10px; font-weight: 800; }
+        .eid-message { font-size: 0.9rem; color: #444; line-height: 1.6; }
+        
+        .result-box {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border: 1px solid #ffeeba;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="phone-frame">
+        <div class="header-app">
+            <div style="font-size: 2rem;">🧧</div>
+            <strong>E-THR SURPRISE</strong>
+            <p style="font-size: 0.75rem; opacity: 0.9;">Keberuntungan Lebaran untukmu!</p>
+        </div>
+
+        <div class="app-body">
+            <p style="font-size: 0.85rem; color: #666;">Klik tombol di bawah untuk tentukan nominal THR-mu!</p>
+            
+            <div class="spin-container">
+                <span style="font-size: 0.8rem; color: #999;">NOMINAL DIDAPAT:</span>
+                <div id="thr-number">Rp 0</div>
+            </div>
+
+            <button class="btn-claim" id="btn-main" onclick="startSpin()">MULAI SPIN</button>
+            
+            <p style="font-size: 0.65rem; color: #aaa; margin-top: 20px;">
+                Tersisa 1x kesempatan klaim hari ini.
+            </p>
+        </div>
+
+        <div id="prank-overlay">
+            <div id="greeting-state">
+                <div style="font-size: 3rem;">🤣</div>
+                <h1 class="eid-title">HAHA MENDO</h1>
+                <div class="result-box">
+                    <p style="font-size: 0.8rem; margin-bottom: 5px;">Status Pencairan:</p>
+                    <strong id="final-nominal" style="color: #d35400; font-size: 1.2rem;"></strong>
+                    <p style="font-size: 0.7rem; color: #e74c3c; font-weight: bold;">GAGAL DICAIRKAN</p>
+                </div>
+                <p class="eid-message">
+                    ANU KECELUP SANTEN <b>MENAWI LEPAT NYUWUN NGAPUNTEN</b> SEPURANE BOSS<br><br>
+                    <strong>Selamat Idul Fitri 1447 H</strong><br>
+                </p>
+                <p style="font-weight: bold; margin-top: 20px; color: var(--primary);">— [#wonglossss] —</p>
+                <button onclick="location.reload()" style="margin-top: 20px; background: none; border: 1px solid #ccc; padding: 8px 15px; border-radius: 20px; cursor: pointer; font-size: 0.8rem;">Coba Keberuntungan Lagi</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function startSpin() {
+            const btn = document.getElementById('btn-main');
+            const thrDisplay = document.getElementById('thr-number');
+            btn.disabled = true;
+            btn.innerText = "SEDANG MENGACAK...";
+
+            let counter = 0;
+            const duration = 3000; // Spin selama 3 detik
+            const intervalTime = 50;
+            
+            // Suara klik simulasi (opsional jika ingin tambah audio)
+            const spinAnim = setInterval(() => {
+                // Tampilkan angka acak biar terlihat meyakinkan
+                let randomTemp = Math.floor(Math.random() * 900000) + 100000;
+                thrDisplay.innerText = "Rp " + randomTemp.toLocaleString('id-ID');
+                counter += intervalTime;
+
+                if (counter >= duration) {
+                    clearInterval(spinAnim);
+                    finalizeResult();
+                }
+            }, intervalTime);
+        }
+
+        function finalizeResult() {
+            const thrDisplay = document.getElementById('thr-number');
+            const finalDisplay = document.getElementById('final-nominal');
+            
+            // LOGIKA PELUANG 1%
+            let luck = Math.random() * 100; // Angka 0-100
+            let finalValue;
+
+            if (luck <= 1) { 
+                // Jackpot cuma 1% kemungkinan
+                finalValue = "Rp 1.000.000";
+            } else if (luck <= 20) {
+                // 19% kemungkinan dapat nominal lumayan
+                finalValue = "Rp " + (Math.floor(Math.random() * 400000) + 100000).toLocaleString('id-ID');
+            } else {
+                // 80% kemungkinan dapet receh (Zonk terselubung)
+                finalValue = "Rp " + (Math.floor(Math.random() * 5000) + 500).toLocaleString('id-ID');
+            }
+
+            thrDisplay.innerText = finalValue;
+            finalDisplay.innerText = finalValue;
+
+            // Tampilkan Prank setelah 1.5 detik angka berhenti
+            setTimeout(() => {
+                document.getElementById('prank-overlay').style.display = 'flex';
+            }, 1500);
+        }
+    </script>
+</body>
+</html>
